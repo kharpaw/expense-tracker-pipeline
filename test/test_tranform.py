@@ -1,6 +1,6 @@
 from datetime import date
 from decimal import Decimal
-from src.transform import clean_merchant, clean_amount, clean_date
+from src.transform import clean_merchant, clean_amount, clean_date, clean_category
 
 def test_remove_space():
     assert clean_merchant(" Neste ")=="Neste"
@@ -17,3 +17,7 @@ def test_date_iso():
 
 def test_date_finnish():
     assert clean_date("28.04.2025") == date(2025, 4, 28)
+    
+
+def upper_category():
+    assert clean_category('GROCERY') == 'grocery'

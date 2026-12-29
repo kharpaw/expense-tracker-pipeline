@@ -21,3 +21,7 @@ def clean_date(value):
     return datetime.strptime(value, "%Y-%m-%d").date()
 
 
+def clean_category(value):
+    if pd.isna(value):
+        return None
+    return value.strip().lower()
