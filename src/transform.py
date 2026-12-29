@@ -1,5 +1,6 @@
 import pandas as pd
 from decimal import Decimal
+from datetime import datetime
 
 def clean_merchant(value):
     if pd.isna(value):
@@ -12,3 +13,11 @@ def clean_amount(value):
     value = value.replace("€", "")
     value = value.replace(",",".")
     return Decimal(value.strip())
+
+
+def clean_date(value):
+    if '.' in value:
+        return datetime.strptime(value,"%d.%m.%Y").date()
+    return datetime.strptime(value, "%Y-%m-%d").date()
+
+
